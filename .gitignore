@@ -1,0 +1,28 @@
+# Environment files — never commit these
+.env
+.env.local
+.env.production
+
+# Node
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker volumes (if run locally)
+postgres_data/
+
+# IDE
+.vscode/
+.idea/
