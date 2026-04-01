@@ -2,32 +2,222 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Base ─────────────────────────────────────────────────── */
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #f5f7fa;
   }
+  * { box-sizing: border-box; }
 }
 
-@layer components {
-  .btn-primary {
-    @apply bg-brand-600 hover:bg-brand-700 text-white font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+/* ── Layout ──────────────────────────────────────────────── */
+.ant-layout,
+.ant-layout-content {
+  background: #f5f7fa !important;
+}
+
+/* ── Card — clean white with border (like reference) ──── */
+.ant-card {
+  border-radius: 10px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+.ant-card-head {
+  border-bottom: 1px solid #f0f0f0 !important;
+  padding: 12px 20px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+  min-height: 46px !important;
+  background: #ffffff !important;
+  border-radius: 10px 10px 0 0 !important;
+}
+.ant-card-body {
+  padding: 16px 20px !important;
+}
+
+/* ── Table ─────────────────────────────────────────────── */
+.ant-table {
+  background: #ffffff !important;
+  border-radius: 0 0 10px 10px !important;
+}
+.ant-table-thead > tr > th {
+  background: #f9fafb !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #6b7280 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+.ant-table-tbody > tr:hover > td {
+  background: #f9fafb !important;
+}
+.ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+
+/* alternate row tint */
+.table-row-alt td {
+  background: #fafafa !important;
+}
+
+/* ── Statistic ─────────────────────────────────────────── */
+.ant-statistic-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #6b7280 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px !important;
+}
+.ant-statistic-content-value {
+  font-weight: 700 !important;
+}
+
+/* ── Tabs ──────────────────────────────────────────────── */
+.ant-tabs-tab {
+  font-size: 13px !important;
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+}
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #0d9488 !important;
+  font-weight: 600 !important;
+}
+.ant-tabs-ink-bar {
+  background: #0d9488 !important;
+}
+
+/* ── Segmented ─────────────────────────────────────────── */
+.ant-segmented-item-selected {
+  background: #0d9488 !important;
+  color: #fff !important;
+}
+.ant-segmented-item-selected .ant-segmented-item-label {
+  color: #fff !important;
+}
+
+/* ── Input / Select / Picker focus ────────────────────── */
+.ant-input:focus,
+.ant-input-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused,
+.ant-input-affix-wrapper-focused {
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 2px rgba(13,148,136,0.12) !important;
+}
+
+/* ── Checkbox ──────────────────────────────────────────── */
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+}
+
+/* ── Modal ─────────────────────────────────────────────── */
+.ant-modal-header {
+  border-bottom: 1px solid #f0f0f0 !important;
+  padding: 16px 24px 12px !important;
+  border-radius: 10px 10px 0 0 !important;
+}
+.ant-modal-title {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: #111827 !important;
+}
+.ant-modal-content {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* ── Form labels ─────────────────────────────────────── */
+.ant-form-item-label > label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #6b7280 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Tag ─────────────────────────────────────────────── */
+.ant-tag {
+  border-radius: 20px !important;
+  font-weight: 500 !important;
+  font-size: 11px !important;
+}
+
+/* ── Badge ─────────────────────────────────────────── */
+.ant-badge-count {
+  box-shadow: none !important;
+}
+
+/* ── Button ─────────────────────────────────────────── */
+.ant-btn-primary {
+  font-weight: 600 !important;
+}
+.ant-btn {
+  border-radius: 7px !important;
+}
+
+/* ── Sider trigger ─────────────────────────────────── */
+.ant-layout-sider-trigger {
+  display: none !important;
+}
+
+/* ── Spin / loader animation ───────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Description label ─────────────────────────────── */
+.ant-descriptions-item-label {
+  font-size: 12px !important;
+  color: #9ca3af !important;
+  font-weight: 500 !important;
+}
+.ant-descriptions-item-content {
+  font-size: 13px !important;
+  color: #111827 !important;
+}
+
+/* ── Divider ─────────────────────────────────────── */
+.ant-divider {
+  border-color: #f0f0f0 !important;
+}
+
+/* ── Select dropdown ─────────────────────────────── */
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: #f0fdfa !important;
+  color: #0d9488 !important;
+  font-weight: 600 !important;
+}
+
+/* ── Print styles ──────────────────────────────────── */
+@media print {
+  .ant-layout-sider,
+  .ant-layout-header,
+  .no-print,
+  aside, header, nav,
+  .ant-tabs-nav,
+  .ant-card-head .ant-card-extra { display: none !important; }
+
+  .ant-layout-content { padding: 0 !important; }
+  .ant-card {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
   }
-  .btn-secondary {
-    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded-lg border border-gray-200 transition-colors;
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .btn-danger {
-    @apply bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-lg transition-colors;
-  }
-  .card {
-    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
-  }
-  .input {
-    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent;
-  }
-  .label {
-    @apply block text-sm font-medium text-gray-700 mb-1;
-  }
-  .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
-  }
+  .ant-table { font-size: 11px !important; }
 }

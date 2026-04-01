@@ -1,0 +1,10 @@
+export { default as CustomersList } from './CustomersList';
+export { default as CustomerDetail } from './CustomerDetail';
+export { default as AddCustomerModal } from './AddCustomerModal';
+export { default as EditCustomerModal } from './EditCustomerModal';
+export { default as AddPaymentModal } from './AddPaymentModal';
+export { default as EditDetailModal } from './EditDetailModal';
+export { default as EditServicesModal } from './EditServicesModal';
+export { default as RecordInvoicePaymentModal } from './RecordInvoicePaymentModal';
+export { default as ActivityTab } from './ActivityTab';
+export { default as CustomerKanban } from './CustomerKanban';

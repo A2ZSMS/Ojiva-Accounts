@@ -1,0 +1,11 @@
+{
+  "name": "ojiva-accounts",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "start": "node backend/src/app.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

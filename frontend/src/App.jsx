@@ -1,25 +1,40 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Spin } from 'antd';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import Layout from './components/Layout';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Customers from './pages/Customers';
-import CustomerDetail from './pages/CustomerDetail';
-import Financial from './pages/Financial';
-import Onboarding from './pages/Onboarding';
-import Migration from './pages/Migration';
-import Alerts from './pages/Alerts';
-import Reports from './pages/Reports';
-import SalesForm from './pages/SalesForm';
-import Users from './pages/Users';
-import Vendors from './pages/Vendors';
 
-function ProtectedRoute({ children, roles }) {
-  const { user, loading } = useAuth();
-  if (loading) return <div className="flex items-center justify-center h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" /></div>;
+/* ── Layout ── */
+import { Layout } from './components/layout';
+
+/* ── Pages ── */
+import Login          from './pages/Login';
+import Dashboard      from './pages/Dashboard';
+import Customers      from './pages/Customers';
+import CustomerDetail from './pages/CustomerDetail';
+import Financial      from './pages/Financial';
+import Onboarding     from './pages/Onboarding';
+import Migration      from './pages/Migration';
+import Accounting     from './pages/Accounting';
+import Alerts         from './pages/Alerts';
+import Reports        from './pages/Reports';
+import SalesForm      from './pages/SalesForm';
+import Users          from './pages/Users';
+import Vendors        from './pages/Vendors';
+
+/**
+ * ProtectedRoute — guards by auth and optional module access.
+ * @param {string} module   - module key to check (optional)
+ * @param {string} minLevel - 'view' | 'edit' | 'manage' (default: 'view')
+ */
+function ProtectedRoute({ children, module, minLevel = 'view' }) {
+  const { user, loading, canModule } = useAuth();
+  if (loading) return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
+      <Spin size="large" />
+    </div>
+  );
   if (!user) return <Navigate to="/login" replace />;
-  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />;
+  if (module && !canModule(module, minLevel)) return <Navigate to="/" replace />;
   return children;
 }
 
@@ -33,39 +48,48 @@ function AppRoutes() {
         <Route path="customers" element={<Customers />} />
         <Route path="customers/:id" element={<CustomerDetail />} />
         <Route path="financial" element={
-          <ProtectedRoute roles={['admin','accounts_staff']}>
+          <ProtectedRoute module="financial">
             <Financial />
           </ProtectedRoute>
         } />
         <Route path="onboarding" element={
-          <ProtectedRoute roles={['admin','support_staff','accounts_staff']}>
+          <ProtectedRoute module="onboarding">
             <Onboarding />
           </ProtectedRoute>
         } />
         <Route path="migration" element={
-          <ProtectedRoute roles={['admin','support_staff','accounts_staff']}>
+          <ProtectedRoute module="migration">
             <Migration />
           </ProtectedRoute>
         } />
-        <Route path="alerts" element={<Alerts />} />
+        <Route path="accounting" element={
+          <ProtectedRoute module="accounting">
+            <Accounting />
+          </ProtectedRoute>
+        } />
+        <Route path="alerts" element={
+          <ProtectedRoute module="alerts">
+            <Alerts />
+          </ProtectedRoute>
+        } />
         <Route path="reports" element={
-          <ProtectedRoute roles={['admin']}>
+          <ProtectedRoute module="reports">
             <Reports />
+          </ProtectedRoute>
+        } />
+        <Route path="users" element={
+          <ProtectedRoute module="users">
+            <Users />
+          </ProtectedRoute>
+        } />
+        <Route path="vendors" element={
+          <ProtectedRoute module="vendors">
+            <Vendors />
           </ProtectedRoute>
         } />
         <Route path="new-request" element={
           <ProtectedRoute roles={['sales_rep']}>
             <SalesForm />
-          </ProtectedRoute>
-        } />
-        <Route path="users" element={
-          <ProtectedRoute roles={['admin']}>
-            <Users />
-          </ProtectedRoute>
-        } />
-        <Route path="vendors" element={
-          <ProtectedRoute roles={['admin']}>
-            <Vendors />
           </ProtectedRoute>
         } />
       </Route>

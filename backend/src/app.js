@@ -1,18 +1,21 @@
 require('dotenv').config();
 const express = require('express');
-const cors = require('cors');
+const cors    = require('cors');
+const path    = require('path');
 
-const authRoutes         = require('./routes/auth');
-const userRoutes         = require('./routes/users');
-const customerRoutes     = require('./routes/customers');
-const financialRoutes    = require('./routes/financial');
-const onboardingRoutes   = require('./routes/onboarding');
-const migrationRoutes    = require('./routes/migration');
-const alertRoutes        = require('./routes/alerts');
-const reportRoutes       = require('./routes/reports');
-const vendorRoutes       = require('./routes/vendors');
-const requestRoutes      = require('./routes/onboardingRequests');
-const dashboardRoutes    = require('./routes/dashboard');
+/* ── Module routes ── */
+const authRoutes         = require('./modules/auth/routes');
+const userRoutes         = require('./modules/users/routes');
+const customerRoutes     = require('./modules/customers/routes');
+const financialRoutes    = require('./modules/financial/routes');
+const onboardingRoutes   = require('./modules/onboarding/routes');
+const migrationRoutes    = require('./modules/migration/routes');
+const alertRoutes        = require('./modules/alerts/routes');
+const reportRoutes       = require('./modules/reports/routes');
+const vendorRoutes       = require('./modules/vendors/routes');
+const requestRoutes      = require('./modules/onboarding/requestRoutes');
+const dashboardRoutes    = require('./modules/dashboard/routes');
+const accountingRoutes   = require('./modules/accounting/routes');
 
 const app = express();
 
@@ -34,6 +37,17 @@ app.use('/api/reports',            reportRoutes);
 app.use('/api/vendors',            vendorRoutes);
 app.use('/api/onboarding-requests', requestRoutes);
 app.use('/api/dashboard',          dashboardRoutes);
+app.use('/api/accounting',         accountingRoutes);
+
+// Serve React frontend in production
+if (process.env.NODE_ENV === 'production') {
+  const frontendDist = path.join(__dirname, '../../frontend/dist');
+  app.use(express.static(frontendDist));
+  // React Router — serve index.html for all non-API routes
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 
 // Global error handler
 app.use((err, req, res, next) => {
